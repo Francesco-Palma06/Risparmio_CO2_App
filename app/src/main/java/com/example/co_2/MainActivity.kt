@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
                                 val km = kmStr.toFloat()
                                 val assistenza = assistenzaStr.toInt()
 
-                                val bici = Bici_Elettrica(marca, km, assistenza)
+                                val bici = BiciElettrica(marca, km, assistenza)
 
                                 val risultato = bici.calcolaRisparmioCO2()
                                 risultatoCO2.text = "C02 risparmiata: $risultato %"
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
                                 val km = kmStr.toFloat()
                                 val potenza = potenzaStr.toInt()
 
-                                val veicoli_pesanti = Veicoli_Pesanti_Elettrici(marca, km, potenza)
+                                val veicoli_pesanti = VeicoliPesantiElettrici(marca, km, potenza)
 
                                 val risultato = veicoli_pesanti.calcolaRisparmioCO2()
                                 risultatoCO2.text = "C02 risparmiata: $risultato %"

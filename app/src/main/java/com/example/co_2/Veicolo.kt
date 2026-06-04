@@ -13,7 +13,7 @@ open class Veicolo(protected val marca: String,
     open fun calcolaRisparmioCO2(): Float = 0.0f
 }
 
-class Bici_Elettrica(marca: String,
+class BiciElettrica(marca: String,
                      kmPercorsi: Float,
                      private val livelloAssistenza: Int): Veicolo(marca, kmPercorsi){
     init {
@@ -41,7 +41,7 @@ class Bici_Elettrica(marca: String,
     }
 }
 
-class Veicoli_Pesanti_Elettrici(marca: String,
+class VeicoliPesantiElettrici(marca: String,
                       kmPercorsi: Float,
                       private val potenza: Int): Veicolo(marca, kmPercorsi) {
     init {
