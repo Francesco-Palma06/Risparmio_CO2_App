@@ -23,26 +23,26 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val MenuTendina = findViewById <Spinner> (R.id.spinnerVeicoli)
+        val menuTendina = findViewById <Spinner> (R.id.spinnerVeicoli)
         val titolo3: TextView = findViewById(R.id.titolo3)
         val valore3: EditText = findViewById(R.id.valore3)
         val opzioneVeicoli = listOf("Bici Elettrica", "Veicoli Pesanti")
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, opzioneVeicoli)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        MenuTendina.adapter = adapter
-        MenuTendina.onItemSelectedListener=object: AdapterView.OnItemSelectedListener
+        menuTendina.adapter = adapter
+        menuTendina.onItemSelectedListener=object: AdapterView.OnItemSelectedListener
         {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long)
             {
-                val TipoVeicolo = parent.getItemAtPosition(position).toString()
+                val tipoVeicolo = parent.getItemAtPosition(position).toString()
 
                 val editMarca = findViewById<EditText>(R.id.editText)
                 val editKm = findViewById<EditText>(R.id.editTextNumberDecimal)
                 val invio = findViewById<Button>(R.id.bottoneInvio)
                 val risultatoCO2 = findViewById<TextView>(R.id.CO2_Risparmiata)
-                when (TipoVeicolo){
+                when (tipoVeicolo){
                     "Bici Elettrica" -> {
-                        titolo3.setText("Livello Assitenza (0-3)")
+                        titolo3.text = "Livello Assitenza (0-3)"
                         valore3.hint = "0-3"
                         invio.setOnClickListener {
                             val marca = editMarca.text.toString()
@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                     "Veicoli Pesanti" -> {
-                        titolo3.setText("Potenza (kW)")
+                        titolo3.text = "Potenza (kW)"
                         valore3.hint = "kW"
                         invio.setOnClickListener {
                             val marca = editMarca.text.toString()
@@ -71,9 +71,9 @@ class MainActivity : AppCompatActivity() {
                                 val km = kmStr.toFloat()
                                 val potenza = potenzaStr.toInt()
 
-                                val veicoli_pesanti = VeicoliPesantiElettrici(marca, km, potenza)
+                                val veicoliPesanti = VeicoliPesantiElettrici(marca, km, potenza)
 
-                                val risultato = veicoli_pesanti.calcolaRisparmioCO2()
+                                val risultato = veicoliPesanti.calcolaRisparmioCO2()
                                 risultatoCO2.text = "C02 risparmiata: $risultato %"
                             }else
                                 risultatoCO2.text = "Compila tutti i campi"
