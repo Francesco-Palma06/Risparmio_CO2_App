@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">CO_2</string>
+    <string name="app_name">Ecodrive-Manager</string>
+    <string name="SelezioneVeicoloTitolo">Seleziona veicolo:</string>
 </resources>
