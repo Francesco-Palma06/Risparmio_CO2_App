@@ -36,17 +36,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Marca del veicolo:"
+        android:text="@string/Marca"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/spinnerVeicoli" />
 
     <EditText
-        android:id="@+id/editText"
+        android:id="@+id/insMarca"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:ems="10"
-        android:hint="Es. Fiat, Audi"
+        android:hint="@string/insMarca"
+        android:importantForAutofill="no"
         android:inputType="text"
         android:minHeight="48dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -60,7 +61,7 @@
         android:layout_marginTop="16dp"
         android:text="Chilometri percorsi:"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/editText" />
+        app:layout_constraintTop_toBottomOf="@id/insMarca" />
 
     <EditText
         android:id="@+id/editTextNumberDecimal"
@@ -91,6 +92,7 @@
         android:layout_marginTop="4dp"
         android:ems="10"
         android:hint=""
+        android:importantForAutofill="no"
         android:inputType="number"
         android:minHeight="48dp"
         app:layout_constraintEnd_toEndOf="parent"
